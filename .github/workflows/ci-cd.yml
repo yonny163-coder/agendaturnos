@@ -1,0 +1,104 @@
+
+# Pipeline CI/CD de AgendaTurnos
+# Se ejecuta cuando hay cambios mediante push o pull request.
+
+name: CI-CD AgendaTurnos
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+
+  # JOB 1: Construcción de la imagen Docker.
+  build:
+    name: Build - Construcción
+    runs-on: ubuntu-latest
+
+    steps:
+      # Descarga el código del repositorio.
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      # Construye la imagen Docker del portal.
+      - name: Construir imagen Docker
+        run: docker build -t agendaturnos:latest .
+
+  # JOB 2: Comprobación del contenido y pruebas.
+  # Solo comienza si el job build finaliza correctamente.
+  test:
+    name: Test - Pruebas
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      # Descarga nuevamente el código.
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      # Comprueba que los archivos obligatorios existan.
+      - name: Verificar archivos del proyecto
+        run: |
+          test -f src/index.html
+          test -f src/styles.css
+          test -f src/verificacion.html
+          test -f Dockerfile
+          test -f compose.yaml
+
+      # Comprueba que el HTML principal tenga contenido esperado.
+      - name: Verificar contenido de AgendaTurnos
+        run: |
+          grep -q "AgendaTurnos" src/index.html
+          grep -q "Especialidades médicas" src/index.html
+          grep -q "Solicitud de hora médica" src/index.html
+
+      # Comprueba que exista la ruta de verificación.
+      - name: Verificar página de comprobación
+        run: |
+          grep -q "Verificación del servicio" src/verificacion.html
+
+      # Valida la configuración de Docker Compose.
+      - name: Validar Docker Compose
+        run: docker compose -f compose.yaml config -q
+
+  # JOB 3: Despliegue simulado.
+  # Depende de test y solo se ejecuta mediante push a main.
+  deploy:
+    name: Deploy - Despliegue simulado
+    runs-on: ubuntu-latest
+    needs: test
+
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    steps:
+      # Descarga el código para el despliegue.
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      # Levanta AgendaTurnos mediante Docker Compose.
+      - name: Iniciar servicios
+        run: docker compose -f compose.yaml up -d --build
+
+      # Comprueba el estado del contenedor.
+      - name: Verificar estado del servicio
+        run: docker compose -f compose.yaml ps
+
+      # Comprueba la ruta de verificación HTTP.
+      - name: Comprobar respuesta del servicio
+        run: |
+          for intento in {1..10}; do
+            if curl --fail http://localhost:8080/verificacion.html; then
+              exit 0
+            fi
+            sleep 3
+          done
+          exit 1
+
+      # Finaliza limpiamente el entorno simulado.
+      - name: Detener servicios
+        if: always()
+        run: docker compose -f compose.yaml down

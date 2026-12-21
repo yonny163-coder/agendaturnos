@@ -1,0 +1,299 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #263747;
+    background: #ffffff;
+    line-height: 1.6;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.encabezado {
+    background: #ffffff;
+    padding: 18px 0;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.navegacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.navegacion h1 {
+    color: #087f8c;
+    font-size: 27px;
+}
+
+.navegacion h1 span {
+    color: #263747;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #405466;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #087f8c;
+}
+
+.portada {
+    background: linear-gradient(120deg, #e6f5f5, #edf4fb);
+    padding: 85px 0;
+}
+
+.portada-contenido {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.portada h2 {
+    font-size: 43px;
+    line-height: 1.2;
+    color: #173c50;
+    margin: 15px 0;
+}
+
+.portada p {
+    max-width: 550px;
+    margin-bottom: 25px;
+    color: #526777;
+}
+
+.etiqueta {
+    color: #07858e;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.boton {
+    display: inline-block;
+    background: #087f8c;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 13px 24px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.boton:hover {
+    background: #075d68;
+}
+
+.tarjeta-destacada {
+    background: #087f8c;
+    color: white;
+    padding: 45px 30px;
+    border-radius: 18px;
+    width: 300px;
+    min-width: 250px;
+    box-shadow: 0 12px 30px rgba(8,127,140,0.2);
+}
+
+.tarjeta-destacada span {
+    font-size: 55px;
+    font-weight: bold;
+}
+
+.tarjeta-destacada h3 {
+    margin: 12px 0;
+}
+
+.tarjeta-destacada p {
+    color: #e5f7f7;
+    margin: 0;
+}
+
+.seccion {
+    padding-top: 70px;
+    padding-bottom: 70px;
+}
+
+.seccion h2 {
+    font-size: 30px;
+    margin: 8px 0 30px;
+    color: #173c50;
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.tarjeta {
+    padding: 25px;
+    border: 1px solid #e1ebee;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.04);
+}
+
+.tarjeta h3 {
+    margin: 12px 0 7px;
+    color: #173c50;
+}
+
+.tarjeta p {
+    color: #687b89;
+    font-size: 14px;
+}
+
+.icono {
+    color: #087f8c;
+    font-size: 35px;
+}
+
+.horarios {
+    background: #f2f8fa;
+}
+
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    text-align: left;
+    padding: 16px;
+    border-bottom: 1px solid #e5eeee;
+}
+
+th {
+    background: #087f8c;
+    color: white;
+}
+
+.disponible {
+    color: #087c54;
+    background: #e4f6ec;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.formulario {
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.formulario label {
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.formulario input,
+.formulario select {
+    padding: 13px;
+    border: 1px solid #ccd9df;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.aviso {
+    color: #778793;
+    font-size: 12px;
+}
+
+.estado-servicio {
+    background: #e9f7f0;
+    padding: 18px 0;
+    color: #176c4b;
+}
+
+.estado-servicio .contenedor {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.indicador {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #19a66a;
+}
+
+.estado-servicio a {
+    margin-left: auto;
+    color: #087f8c;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #173c50;
+    color: white;
+    font-size: 13px;
+}
+
+@media (max-width: 800px) {
+    .portada-contenido {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .tarjetas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .portada h2 {
+        font-size: 34px;
+    }
+}
+
+@media (max-width: 500px) {
+    .tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    .navegacion {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+}
